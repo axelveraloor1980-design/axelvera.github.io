@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>😂 Mira esto</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: #111;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    #inicio h1 {
+        font-size: 45px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        background: #ffcc00;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #broma {
+        display: none;
+        animation: aparecer 0.5s ease;
+    }
+
+    #foto {
+        width: 400px;
+        max-width: 85vw;
+        border-radius: 20px;
+        border: 5px solid white;
+        box-shadow: 0 0 30px #ffcc00;
+    }
+
+    #texto {
+        font-size: 45px;
+        font-weight: bold;
+        margin-top: 20px;
+        animation: reir 0.3s infinite alternate;
+    }
+
+    @keyframes aparecer {
+        from {
+            transform: scale(0);
+            opacity: 0;
+        }
+
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    @keyframes reir {
+        from {
+            transform: rotate(-3deg);
+        }
+
+        to {
+            transform: rotate(3deg);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+
+    <h1>👀 Tengo algo que enseñarte...</h1>
+
+    <button onclick="mostrarBroma()">
+        🔥 VER FOTO
+    </button>
+
+</div>
+
+<div id="broma">
+
+    <img id="foto" src="amigo.jpg.jpeg">
+
+    <div id="texto">
+        😂 ¡JAJAJAJA! 😂
+    </div>
+
+    <p>💀 No te enojes, es una broma</p>
+
+</div>
+
+<script>
+
+function mostrarBroma() {
+
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("broma").style.display = "block";
+
+    reproducirRisas();
+}
+
+function reproducirRisas() {
+
+    const audio = new AudioContext();
+
+    const notas = [
+        300, 400, 350, 450,
+        300, 500, 350, 450
+    ];
+
+    let i = 0;
+
+    function risa() {
+
+        const oscilador = audio.createOscillator();
+        const volumen = audio.createGain();
+
+        oscilador.type = "triangle";
+        oscilador.frequency.value = notas[i];
+
+        volumen.gain.setValueAtTime(
+            0.18,
+            audio.currentTime
+        );
+
+        volumen.gain.exponentialRampToValueAtTime(
+            0.01,
+            audio.currentTime + 0.18
+        );
+
+        oscilador.connect(volumen);
+        volumen.connect(audio.destination);
+
+        oscilador.start();
+        oscilador.stop(audio.currentTime + 0.18);
+
+        i++;
+
+        if (i < notas.length) {
+            setTimeout(risa, 180);
+        }
+    }
+
+    risa();
+}
+
+</script>
+
+</body>
+</html>
